@@ -9,11 +9,16 @@ public class ScoreManager : MonoBehaviour
 
     public float scorePerSecond = 10f;
 
+    public static float gameSpeedMultiplier = 1f;
+    public float maxSpeedMultiplier = 2.5f;
+    public float speedIncreaseRate = 0.02f;
+
     private float currentScore = 0f;
     private int savedHighScore = 0;
 
     void Start() {
         savedHighScore = PlayerPrefs.GetInt("ApexWeaver_HighScore", 0);
+        gameSpeedMultiplier = 1f;
     }
 
     void Update() {
@@ -22,6 +27,10 @@ public class ScoreManager : MonoBehaviour
 
             if (hudScoreText != null) {
                 hudScoreText.text = "Score: " + Mathf.FloorToInt(currentScore).ToString();
+            }
+
+            if (gameSpeedMultiplier < maxSpeedMultiplier) {
+                gameSpeedMultiplier += speedIncreaseRate * Time.deltaTime;
             }
         }
     }

@@ -10,7 +10,8 @@ public class RoadScroller : MonoBehaviour
     {
         if (!UIManager.isGameActive) return;
 
-        transform.position += Vector3.down * scrollSpeed * Time.deltaTime;
+        float currentSpeed = scrollSpeed * ScoreManager.gameSpeedMultiplier;
+        transform.position += Vector3.down * currentSpeed * Time.deltaTime;
         
         if (transform.position.y <= resetPositionY)
         {
