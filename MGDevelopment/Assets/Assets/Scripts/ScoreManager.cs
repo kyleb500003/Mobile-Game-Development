@@ -1,0 +1,54 @@
+using UnityEngine;
+using TMPro;
+
+public class ScoreManager : MonoBehaviour
+{
+    public TextMeshProUGUI hudScoreText;
+    public TextMeshProUGUI finalScoreText;
+    public TextMeshProUGUI highScoreText;
+
+    public float scorePerSecond = 10f;
+
+    private float currentScore = 0f;
+    private int savedHighScore = 0;
+
+    void Start() {
+        savedHighScore = PlayerPrefs.GetInt("ApexWeaver_HighScore", 0);
+    }
+
+    void Update() {
+        if (UIManager.isGameActive) {
+            currentScore += scorePerSecond * Time.deltaTime;
+
+            if (hudScoreText != null) {
+                hudScoreText.text = "Score: " + Mathf.FloorToInt(currentScore).ToString();
+            }
+        }
+    }
+
+    public void OnGameOver() {
+        int finalScore = Mathf.FloorToInt(currentScore);
+
+        if (finalScore > savedHighScore) {
+            savedHighScore += finalScore;
+            PlayerPrefs.SetInt("ApexWeaver_HighScore", savedHighScore);
+            PlayerPrefs.Save();
+        }
+
+        if (finalScoreText != null) {
+            finalScoreText.text = "Final Score: " + finalScore.ToString();
+        }
+
+        if (highScoreText != null) {
+            highScoreText.text = "High Score: " + savedHighScore.ToString();
+        }
+    }
+
+    public void ResetScore() {
+        currentScore = 0f;
+
+        if (hudScoreText != null) {
+            hudScoreText.text = "Score: 0";
+        }
+    }
+}

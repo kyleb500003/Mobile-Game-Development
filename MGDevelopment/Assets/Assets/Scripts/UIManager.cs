@@ -11,6 +11,9 @@ public class UIManager : MonoBehaviour
     public GameObject gameOverPanel;
     public GameObject playerCar;
 
+    [Header("Score Manager")]
+    public ScoreManager scoreManager;
+
     void Start()
     {
         Time.timeScale = 1f;
@@ -42,6 +45,10 @@ public class UIManager : MonoBehaviour
             playerCar.transform.position = new Vector3(0f, -3.5f, 0f);
             playerCar.SetActive(true);
         }
+
+        if (scoreManager != null) {
+            scoreManager.ResetScore();
+        }
     }
 
     public void ShowGameOver()
@@ -54,6 +61,10 @@ public class UIManager : MonoBehaviour
         if (playerCar != null)
         {
             playerCar.SetActive(false);
+        }
+
+        if (scoreManager != null) {
+            scoreManager.OnGameOver();
         }
     }
 
