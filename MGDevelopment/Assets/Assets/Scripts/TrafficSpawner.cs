@@ -16,8 +16,9 @@ public class TrafficSpawner : MonoBehaviour
 
         timer += Time.deltaTime;
 
-        if (timer >= spawnInterval)
-        {
+        float currentSpawnInterval = spawnInterval / ScoreManager.gameSpeedMultiplier;
+
+        if (timer >= currentSpawnInterval) {
             SpawnCar();
             timer = 0f;
         }
