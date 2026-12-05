@@ -1504,6 +1504,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   moveSpeed: 15
   xBoundary: 2.5
+  useTouchControls: 0
+  uiManager: {fileID: 0}
 --- !u!50 &799881016
 Rigidbody2D:
   serializedVersion: 5
@@ -2275,6 +2277,8 @@ MonoBehaviour:
   finalScoreText: {fileID: 1143556206}
   highScoreText: {fileID: 823632482}
   scorePerSecond: 10
+  maxSpeedMultiplier: 2.5
+  speedIncreaseRate: 0.02
 --- !u!4 &1210174881
 Transform:
   m_ObjectHideFlags: 0
