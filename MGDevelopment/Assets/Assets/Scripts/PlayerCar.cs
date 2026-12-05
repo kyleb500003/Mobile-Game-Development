@@ -6,22 +6,70 @@ public class PlayerCar : MonoBehaviour
     public float moveSpeed = 15f;
     public float xBoundary = 2.2f;
 
+    [Header("Controls")]
+    public bool useTouchControls = true;
+
+    [Header("UI Dependencies")]
+    public UIManager uiManager;
+
+    private float horizontalInput = 0f;
+
     void Update()
     {
         if (!UIManager.isGameActive) return;
 
         float horizontalInput = Input.acceleration.x;
 
-        #if UNITY_EDITOR
+    #if UNITY_EDITOR
         if (Input.GetAxis("Horizontal") != 0)
         {
             horizontalInput = Input.GetAxis("Horizontal");
         }
-        #endif
+    #endif
 
+        /*
         float xOffset = horizontalInput * moveSpeed * Time.deltaTime;
         float newXPosition = Mathf.Clamp(transform.position.x + xOffset, -xBoundary, xBoundary);
         transform.position = new Vector3(newXPosition, transform.position.y, transform.position.z);
+        */
+
+        HandleInput();
+        MovePlayer();
+    }
+
+    void HandleInput() {
+        horizontalInput = 0f;
+
+        if (useTouchControls) {
+            if (Input.touchCount > 0) {
+                Touch touch = Input.GetTouch(0);
+
+                if (touch.position.x < Screen.width / 2f) {
+                    horizontalInput = -1f;
+                } else {
+                    horizontalInput = 1f;
+                }
+            }
+            #if UNITY_EDITOR
+                if (Input.GetKey(KeyCode.LeftArrow) || Input.GetKey(KeyCode.A)) horizontalInput = -1f;
+                if (Input.GetKey(KeyCode.RightArrow) || Input.GetKey(KeyCode.D)) horizontalInput = 1f;
+            #endif
+        } else {
+            horizontalInput = Input.acceleration.x * 2.5f;
+
+            #if UNITY_EDITOR
+            if (Mathf.Abs(horizontalInput) < 0.05f)
+            {
+                horizontalInput = Input.GetAxisRaw("Horizontal");
+            }
+            #endif
+        }
+    }
+
+    void MovePlayer() {
+        Vector3 newPos = transform.position + Vector3.right * horizontalInput * moveSpeed * Time.deltaTime;
+        newPos.x = Mathf.Clamp(newPos.x, -xBoundary, xBoundary);
+        transform.position = newPos;
     }
 
     private void OnTriggerEnter2D(Collider2D other)
@@ -40,5 +88,9 @@ public class PlayerCar : MonoBehaviour
 
             Time.timeScale = 0f;
         }
+    }
+
+    public void ToggleControls() {
+        useTouchControls = !useTouchControls;
     }
 }
