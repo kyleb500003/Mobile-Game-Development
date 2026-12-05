@@ -6,6 +6,7 @@ public class UIManager : MonoBehaviour
 {
     public static bool isGameActive = false;
     public static bool isPaused = false;
+    public AudioManager audioManager;
 
     [Header("Panels")]
     public GameObject mainMenuPanel;
@@ -57,6 +58,8 @@ public class UIManager : MonoBehaviour
         if (scoreManager != null) {
             scoreManager.ResetScore();
         }
+
+        audioManager.PlayButtonClick();
     }
 
     public void ShowGameOver()
@@ -85,6 +88,7 @@ public class UIManager : MonoBehaviour
         isPaused = false;
         Time.timeScale = 1f;
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+        audioManager.PlayButtonClick();
     }
 
     public void PauseGame() {
@@ -94,6 +98,7 @@ public class UIManager : MonoBehaviour
         Time.timeScale = 0f;
 
         pausePanel.SetActive(true);
+        audioManager.PlayButtonClick();
     }
 
     public void ResumeGame() {
@@ -101,6 +106,7 @@ public class UIManager : MonoBehaviour
         Time.timeScale = 1f;
 
         pausePanel.SetActive(false);
+        audioManager.PlayButtonClick();
     }
 
     private void OnApplicationPause(bool pauseStatus) {
