@@ -13,6 +13,7 @@ public class PlayerCar : MonoBehaviour
     public UIManager uiManager;
 
     private float horizontalInput = 0f;
+    public AudioManager audioManager;
 
     void Update()
     {
@@ -87,6 +88,7 @@ public class PlayerCar : MonoBehaviour
             }
 
             Time.timeScale = 0f;
+            audioManager.PlayCrash();
         }
     }
 
