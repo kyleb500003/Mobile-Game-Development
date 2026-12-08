@@ -6,6 +6,7 @@ public class ScoreManager : MonoBehaviour
     public TextMeshProUGUI hudScoreText;
     public TextMeshProUGUI finalScoreText;
     public TextMeshProUGUI highScoreText;
+    public TextMeshProUGUI speedText;
 
     public float scorePerSecond = 10f;
 
@@ -32,6 +33,10 @@ public class ScoreManager : MonoBehaviour
             if (gameSpeedMultiplier < maxSpeedMultiplier) {
                 gameSpeedMultiplier += speedIncreaseRate * Time.deltaTime;
             }
+
+            if (speedText != null) {
+                speedText.text = gameSpeedMultiplier.ToString("F1") + "x Speed";
+            }
         }
     }
 
@@ -39,7 +44,7 @@ public class ScoreManager : MonoBehaviour
         int finalScore = Mathf.FloorToInt(currentScore);
 
         if (finalScore > savedHighScore) {
-            savedHighScore += finalScore;
+            savedHighScore = finalScore;
             PlayerPrefs.SetInt("ApexWeaver_HighScore", savedHighScore);
             PlayerPrefs.Save();
         }
