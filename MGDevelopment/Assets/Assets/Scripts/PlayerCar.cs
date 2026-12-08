@@ -1,4 +1,5 @@
 using UnityEngine;
+using TMPro;
 
 public class PlayerCar : MonoBehaviour
 {
@@ -12,8 +13,16 @@ public class PlayerCar : MonoBehaviour
     [Header("UI Dependencies")]
     public UIManager uiManager;
 
+    [Header("UI Control Toggle")]
+    public TextMeshProUGUI controlModeButtonText;
+
     private float horizontalInput = 0f;
     public AudioManager audioManager;
+
+    void Start() {
+        useTouchControls = PlayerPrefs.GetInt("ApexWeaver_ControlMode", 0) == 1;
+        UpdateControlText();
+    }
 
     void Update()
     {
@@ -92,7 +101,19 @@ public class PlayerCar : MonoBehaviour
         }
     }
 
-    public void ToggleControls() {
+    public void ToggleControlMode() {
         useTouchControls = !useTouchControls;
+        PlayerPrefs.SetInt("ApexWeaver_ControlMode", useTouchControls ? 1 : 0);
+        PlayerPrefs.Save();
+
+        UpdateControlText();
+
+        if (uiManager != null && uiManager.audioManager != null) {
+            uiManager.audioManager.PlayButtonClick();
+        }
+    }
+
+    public void UpdateControlText() {
+        controlModeButtonText.text = useTouchControls ? "Controls: Touch" : "Controls: Tilt";
     }
 }
