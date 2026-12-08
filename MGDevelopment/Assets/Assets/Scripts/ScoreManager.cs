@@ -35,7 +35,7 @@ public class ScoreManager : MonoBehaviour
             }
 
             if (speedText != null) {
-                speedText.text = gameSpeedMultiplier + "x Speed";
+                speedText.text = gameSpeedMultiplier.ToString("F1") + "x Speed";
             }
         }
     }

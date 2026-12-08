@@ -1423,6 +1423,7 @@ MonoBehaviour:
   scrollSpeed: 10
   resetPositionY: -12
   spawnPositionY: 12
+  menuScrollSpeed: 2.5
 --- !u!1 &543805514
 GameObject:
   m_ObjectHideFlags: 0
@@ -3136,6 +3137,7 @@ MonoBehaviour:
   hudScoreText: {fileID: 1693865132}
   finalScoreText: {fileID: 1143556206}
   highScoreText: {fileID: 823632482}
+  speedText: {fileID: 1135990973}
   scorePerSecond: 10
   maxSpeedMultiplier: 2.5
   speedIncreaseRate: 0.02
@@ -4085,6 +4087,7 @@ MonoBehaviour:
   scrollSpeed: 10
   resetPositionY: -12
   spawnPositionY: 12
+  menuScrollSpeed: 2.5
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
