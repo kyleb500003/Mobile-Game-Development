@@ -6,6 +6,7 @@ public class ScoreManager : MonoBehaviour
     public TextMeshProUGUI hudScoreText;
     public TextMeshProUGUI finalScoreText;
     public TextMeshProUGUI highScoreText;
+    public TextMeshProUGUI speedText;
 
     public float scorePerSecond = 10f;
 
@@ -31,6 +32,10 @@ public class ScoreManager : MonoBehaviour
 
             if (gameSpeedMultiplier < maxSpeedMultiplier) {
                 gameSpeedMultiplier += speedIncreaseRate * Time.deltaTime;
+            }
+
+            if (speedText != null) {
+                speedText.text = gameSpeedMultiplier + "x Speed";
             }
         }
     }
