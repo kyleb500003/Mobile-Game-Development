@@ -44,7 +44,7 @@ public class ScoreManager : MonoBehaviour
         int finalScore = Mathf.FloorToInt(currentScore);
 
         if (finalScore > savedHighScore) {
-            savedHighScore += finalScore;
+            savedHighScore = finalScore;
             PlayerPrefs.SetInt("ApexWeaver_HighScore", savedHighScore);
             PlayerPrefs.Save();
         }
